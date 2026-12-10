@@ -1,0 +1,98 @@
+{
+  "name": "combinator",
+  "author": "astosia",
+  "version": "1.14.1",
+  "private": true,
+  "pebble": {
+    "displayName": "Combinator",
+    "uuid": "06e8017e-1d20-413a-be8e-e660ccc00414",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "aplite",
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable"
+    ],
+    "messageKeys": [
+      "Lines",
+      "Status",
+      "Refresh",
+      "Style",
+      "ClockHead"
+    ],
+    "resources": {
+      "media": []
+    },
+    "configPage": "src/config.html",
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "To read weather plugins (they need your location) when you put a weather reading in a line",
+        "required": false
+      },
+      {
+        "name": "Calendar",
+        "reason": "To read calendar plugins when you put an event in a line",
+        "required": false
+      },
+      {
+        "name": "ReadMusic",
+        "reason": "To read what's playing when you put it in a line",
+        "required": false
+      },
+      {
+        "name": "ReadWatchSettings",
+        "reason": "To read your watch's settings when you put one in a line",
+        "required": false
+      },
+      {
+        "name": "ReadApps",
+        "reason": "To read which app is on your watch when you put it in a line",
+        "required": false
+      }
+    ],
+    "plugin": {
+      "description": "Combines readings from your other plugins into lines of short text, e.g. sunrise and sunset as \"07:30 | 16:25\", with the separator of your choice. Up to 20 lines, each named as you like (combinator/line, one entry per line). Show a line on any watchface that shows plugin text, for example through the Pebble app's complication slots.",
+      "script": "src/plugin/index.js",
+      "sources": [
+        {
+          "category": "combinator",
+          "items": [
+            "line"
+          ],
+          "properties": {
+            "name": [
+              "shortText"
+            ],
+            "text": [
+              "shortText",
+              "longText"
+            ],
+            "updated": [
+              "timestamp"
+            ]
+          },
+          "supportsMultiple": true,
+          "callerPermissions": [
+            "Location",
+            "Calendar",
+            "ReadMusic",
+            "ReadWatchSettings",
+            "ReadApps"
+          ],
+          "suggestedRefreshIntervalSec": 900
+        }
+      ]
+    }
+  }
+}
